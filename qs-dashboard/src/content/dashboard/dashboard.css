@@ -1,0 +1,217 @@
+.page {
+  --data-app-content-width: var(--data-app-dashboard-content-width);
+  --data-app-layout-intent: standard;
+  --data-app-layout-gutter: var(--data-app-dashboard-gutter);
+  max-width: calc(var(--data-app-content-width) + 2 * var(--data-app-layout-gutter));
+  margin: 0 auto;
+  padding-block: 0 70px;
+}
+.qs-root {
+  --qs-blank: color-mix(in srgb, var(--text) 10%, var(--surface));
+  font-variant-numeric: tabular-nums;
+}
+.qs-note,
+.qs-key,
+.qs-empty {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  margin: 8px 0 0;
+}
+.qs-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-height: 24px;
+}
+.qs-key b {
+  font-size: 15px;
+  color: var(--text);
+}
+.qs-legend {
+  font-size: 12px;
+  gap: 5px 12px;
+}
+.qs-key i,
+.qs-slope-key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.qs-world svg,
+.qs-plot svg {
+  display: block;
+  width: 100%;
+  margin: 10px auto;
+  max-height: 320px;
+  overflow: visible;
+}
+.qs-world path[role] {
+  cursor: pointer;
+  transition: fill 0.15s;
+}
+.qs-world path:focus-visible,
+.qs-plot circle:focus-visible {
+  stroke: var(--text);
+  stroke-width: 2;
+  outline: none;
+}
+.qs-plot text {
+  fill: var(--secondary);
+  font-size: 13px;
+}
+.qs-empty {
+  padding: 48px;
+  text-align: center;
+}
+
+.qs-scroll {
+  overflow: auto;
+  max-height: 680px;
+  isolation: isolate;
+  margin-top: 14px;
+}
+.qs-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.qs-grid th,
+.qs-grid td {
+  padding: 8px 12px;
+  border-radius: 4px;
+  min-width: 93px;
+}
+.qs-grid th {
+  font-weight: 500;
+  background: var(--surface);
+}
+.qs-grid th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  min-width: 137px;
+  max-width: 185px;
+}
+.qs-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-width: 104px;
+  max-width: 155px;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
+}
+.qs-grid thead th:first-child {
+  z-index: 3;
+}
+.qs-grid .qs-area {
+  font-size: 12px;
+  background: var(--qs-blank);
+  font-weight: 600;
+}
+.qs-dumb {
+  display: grid;
+  grid-template-columns: minmax(85px, 25%) 42px 1fr 42px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.qs-dumb > div {
+  height: 2px;
+  background: var(--qs-blank);
+  position: relative;
+}
+.qs-dumb i,
+.qs-dumb em {
+  position: absolute;
+  display: block;
+}
+.qs-dumb i {
+  background: var(--secondary);
+  height: 2px;
+}
+.qs-dumb em {
+  background: #277ec3;
+  transform: translate(-50%, -42%);
+  width: 11px;
+  height: 11px;
+  border-radius: 100%;
+  z-index: 1;
+}
+.qs-dumb em:last-child {
+  background: #ed8f46;
+}
+.qs-dumb b {
+  text-align: center;
+  color: #277ec3;
+}
+.qs-dumb b:last-child {
+  color: #c5722a;
+}
+.qs-slope-key {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  font-size: 12px;
+  align-items: center;
+  gap: 4px;
+  margin: 5px 0;
+}
+.qs-levers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  margin: 14px 0 20px;
+}
+.qs-reset {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.qs-reset:hover {
+  background: var(--qs-blank);
+}
+@media (max-width: 650px) {
+  .qs-levers {
+    grid-template-columns: 1fr;
+  }
+  .qs-key {
+    font-size: 12px;
+  }
+  .qs-grid th:first-child {
+    min-width: 90px;
+  }
+  .qs-grid td,
+  .qs-grid th {
+    padding: 7px;
+  }
+  .qs-plot text {
+    font-size: 16px;
+  }
+}
+.qs-picker {
+  max-width: 170px;
+  min-width: 0;
+}
+.qs-picker button {
+  max-width: 100%;
+}
+@media (max-width: 580px) {
+  .qs-picker {
+    max-width: 135px;
+  }
+}

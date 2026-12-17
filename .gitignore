@@ -1,0 +1,12 @@
+.DS_Store
+*.xlsx
+*.xls
+*.env
+.env*
+__pycache__/
+*.pyc
+node_modules/
+.playwright-cli/
+output/
+qs-dashboard/src/data.json
+
